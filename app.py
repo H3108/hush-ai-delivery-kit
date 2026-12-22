@@ -210,11 +210,11 @@ async function askChat(q){
 function sendChat(){const i=document.getElementById('chatIn');if(i.value.trim()){askChat(i.value.trim());i.value=''}}
 function val(id){return document.getElementById(id).value}
 function fmt(path,d){
- if(path==='api/size') return d.ok?('推荐尺码 '+d.size+'（退货率约 '+Math.round(d.return_rate*100)+'%）\n'+d.reason):d.reason;
- if(path==='api/rag') return d.reply+(d.sources&&d.sources.length?('\n\n引用来源：'+d.sources.join('、')):'');
- if(path==='api/lead') return d.level+'（'+d.score+' 分）\n依据：'+d.basis.join('；')+'\n跟进：'+d.follow_up;
- if(path==='api/content') return '标题：'+d.title+'\n\n详情：'+d.detail+'\n\n脚本：\n'+d.script+(Object.keys(d.warnings||{}).length?('\n\n⚠ 校验警告：'+JSON.stringify(d.warnings)):'\n\n✓ 违禁词校验通过');
- if(path==='api/review') return d.categories.join('/')+' · '+d.level+'（'+d.sla+'）\n回复草稿：'+d.reply_draft;
+ if(path==='api/size') return d.ok?('推荐尺码 '+d.size+'（退货率约 '+Math.round(d.return_rate*100)+'%）\\n'+d.reason):d.reason;
+ if(path==='api/rag') return d.reply+(d.sources&&d.sources.length?('\\n\\n引用来源：'+d.sources.join('、')):'');
+ if(path==='api/lead') return d.level+'（'+d.score+' 分）\\n依据：'+d.basis.join('；')+'\\n跟进：'+d.follow_up;
+ if(path==='api/content') return '标题：'+d.title+'\\n\\n详情：'+d.detail+'\\n\\n脚本：\\n'+d.script+(Object.keys(d.warnings||{}).length?('\\n\\n⚠ 校验警告：'+JSON.stringify(d.warnings)):'\\n\\n✓ 违禁词校验通过');
+ if(path==='api/review') return d.categories.join('/')+' · '+d.level+'（'+d.sla+'）\\n回复草稿：'+d.reply_draft;
  return JSON.stringify(d,null,2);
 }
 async function run(path,data,out){
