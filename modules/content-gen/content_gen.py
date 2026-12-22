@@ -24,7 +24,7 @@ def generate(product: dict) -> dict:
     title = f"{name} {' '.join(points[:3])} {material}".strip()
     detail = (f"{name}，{'、'.join(points)}。{material}，适合{scene}穿着。"
               f"尺码建议参考尺码表，版型信息以页面标注为准。")
-    script = (f"[0-3s] 痛点开场：{product.get('pain', '选内衣最怕不合身')}？\n"
+    script = (f"[0-3s] 痛点开场：{product.get('pain', '选内衣怕不合身')}？\n"
               f"[3-10s] 产品展示：{name}，{'、'.join(points[:2])}\n"
               f"[10-15s] 场景演示：{scene}穿着效果\n"
               f"[15-20s] 行动引导：尺码问题评论区问我，链接在左下角")

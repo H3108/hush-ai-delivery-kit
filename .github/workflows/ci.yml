@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run module tests
+        run: python tests/test_modules.py
+      - name: Run all demos
+        run: |
+          for m in rag-qa size-recommend lead-assistant content-gen review-alert gateway-fallback; do
+            echo "=== $m"; (cd modules/$m && python demo.py > /dev/null) && echo OK
+          done
