@@ -87,6 +87,17 @@ p.lede{color:var(--mut);line-height:1.85;margin:0 0 20px;max-width:760px}
 .card p{color:var(--mut);font-size:14px;margin:0 0 14px;line-height:1.75}
 input,textarea,select{width:100%;border:1px solid #d8dee7;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 10px;font-family:inherit;background:#fff}
 button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:700;cursor:pointer}
+.chat{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.chat-head{background:var(--ink);color:#fff;padding:12px 18px;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.chat-body{background:#f7f9fc;padding:18px;min-height:260px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.75;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg .src{display:block;margin-top:6px;color:#8a94a6;font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;background:#fff;border-top:1px solid var(--line)}
+.chips button{background:#eaf2fe;color:#0b4fa8;padding:7px 14px;font-size:13px}
+.chat-input{display:flex;gap:10px;padding:12px 18px;background:#fff;border-top:1px solid var(--line)}
+.chat-input input{margin:0;flex:1}
 .out{background:#12161d;color:#d7e3f4;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.8;white-space:pre-wrap;margin-top:12px;display:none;font-family:ui-monospace,Menlo,monospace}
 .principles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .pri{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -120,16 +131,18 @@ footer{color:#8a94a6;font-size:13px;text-align:center;padding:28px 20px;border-t
 
 <h2 class="sec" id="try">在线试用</h2>
 <p class="lede">与开源仓库同一份逻辑，输入即可看到结构化输出。</p>
-<div class="card"><h3>尺码推荐</h3><p>平时尺码 + 版型偏移 + 退货分布 → 最优尺码与可解释理由。</p>
-<select id="size"><option>70B</option><option selected>75B</option><option>75C</option><option>80C</option></select>
-<button onclick="run('/api/size',{usual_size:val('size')},'o1')">推荐</button><div class="out" id="o1"></div></div>
-<div class="card"><h3>知识库问答</h3><p>带引用回答，答不上来转人工，禁止编造。</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('q','冰丝款版型偏大还是偏小？',document.getElementById('b2'))">版型问题</button>
-<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('q','尺码不合可以换吗？运费谁出？',document.getElementById('b2'))">换码政策</button>
-<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('q','你们店有实体店吗？在哪里？',document.getElementById('b2'))">答不上来→转人工</button></div>
-<input id="q" value="尺码不合可以换吗？运费谁出？">
-<button id="b2" onclick="run('/api/rag',{question:val('q')},'o2')">提问</button><div class="out" id="o2"></div></div>
+<div class="card"><h3>智能客服（rag-qa + size-recommend）</h3><p>电商方案的真实形态：知识问答与尺码推荐在同一对话里，答不上来转人工。</p>
+<div class="chat">
+<div class="chat-head"><span>店铺智能客服</span><span style="color:#7ee2a8">● 在线</span></div>
+<div class="chat-body" id="chatBody"><div class="msg bot">您好，我是店铺智能客服。尺码、面料、退换货都可以问我，答不上来的我会帮您转人工。</div></div>
+<div class="chips">
+<button onclick="askChat('我平时穿75B，这款选什么码？')">我平时穿75B选什么码</button>
+<button onclick="askChat('尺码不合可以换吗？运费谁出？')">换码政策</button>
+<button onclick="askChat('冰丝款版型偏大还是偏小？')">版型问题</button>
+<button onclick="askChat('你们店有实体店吗？在哪里？')">答不上来→转人工</button>
+</div>
+<div class="chat-input"><input id="chatIn" placeholder="输入您的问题…" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">发送</button></div>
+</div></div>
 <div class="card"><h3>销售线索助手</h3><p>会话提取 + 意向分级（带依据）+ 跟进建议。</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
 <button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('lead','预算20万，有旧车置换，这周到店试驾，落地价多少？',document.getElementById('b3'))">高意向客户</button>
@@ -172,6 +185,29 @@ document.getElementById('gallery').innerHTML=MODS.map(function(m){
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/modules/'+m[0]+'">看代码</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/archive/refs/heads/main.zip">下载</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/skills/'+m[0]+'">装 Skill</a></div></div>'}).join('');
+function addMsg(text,cls,src){
+ const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;
+ if(src){const sp=document.createElement('span');sp.className='src';sp.textContent=src;d.appendChild(sp)}
+ const b=document.getElementById('chatBody');b.appendChild(d);b.scrollTop=b.scrollHeight;return d;
+}
+async function askChat(q){
+ addMsg(q,'me');
+ const m=q.match(/(\d{2}[A-D])/);
+ const typing=addMsg('正在输入…','bot');
+ let reply,src='';
+ if(m){
+   const r=await (await fetch('/api/size',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usual_size:m[1]})})).json();
+   reply=r.ok?('推荐您选 '+r.size+'。'+r.reason):r.reason;
+   src='尺码推荐引擎 · 基于版型与退货分布';
+ }else{
+   const r=await (await fetch('/api/rag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})})).json();
+   reply=r.reply;
+   src=r.sources&&r.sources.length?('引用来源：'+r.sources.join('、')):'已转人工客服';
+ }
+ typing.textContent=reply;
+ if(src){const sp=document.createElement('span');sp.className='src';sp.textContent=src;typing.appendChild(sp)}
+}
+function sendChat(){const i=document.getElementById('chatIn');if(i.value.trim()){askChat(i.value.trim());i.value=''}}
 function val(id){return document.getElementById(id).value}
 function fmt(path,d){
  if(path==='/api/size') return d.ok?('推荐尺码 '+d.size+'（退货率约 '+Math.round(d.return_rate*100)+'%）\n'+d.reason):d.reason;
