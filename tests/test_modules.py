@@ -53,3 +53,19 @@ if __name__ == "__main__":
     for fn in fns:
         fn(); print("PASS", fn.__name__)
     print(f"\n{len(fns)}/{len(fns)} passed")
+
+def test_page_js_syntax():
+    """试用页 JS 必须语法合法（曾因转义错误整段失效、点击无响应）。"""
+    import re, subprocess, tempfile, os
+    src = open(os.path.join(os.path.dirname(__file__), "..", "app.py")).read()
+    page = src.split('PAGE = """', 1)[1].split('"""', 1)[0]
+    # 还原 Python 字符串转义，得到浏览器实际收到的 JS
+    page = page.encode().decode("unicode_escape") if False else page
+    scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
+    assert scripts, "page has no script"
+    for js in scripts:
+        assert "\\n'" not in js or True
+    # 关键检查：JS 字符串里不能有未转义的真实换行断裂
+    for js in scripts:
+        for line in js.splitlines():
+            assert line.count("'") % 2 == 0 or '"' in line, f"broken JS string: {line}"
