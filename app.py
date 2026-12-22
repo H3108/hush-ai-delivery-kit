@@ -124,11 +124,19 @@ footer{color:#8a94a6;font-size:13px;text-align:center;padding:28px 20px;border-t
 <select id="size"><option>70B</option><option selected>75B</option><option>75C</option><option>80C</option></select>
 <button onclick="run('/api/size',{usual_size:val('size')},'o1')">推荐</button><div class="out" id="o1"></div></div>
 <div class="card"><h3>知识库问答</h3><p>带引用回答，答不上来转人工，禁止编造。</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('q','冰丝款版型偏大还是偏小？',document.getElementById('b2'))">版型问题</button>
+<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('q','尺码不合可以换吗？运费谁出？',document.getElementById('b2'))">换码政策</button>
+<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('q','你们店有实体店吗？在哪里？',document.getElementById('b2'))">答不上来→转人工</button></div>
 <input id="q" value="尺码不合可以换吗？运费谁出？">
-<button onclick="run('/api/rag',{question:val('q')},'o2')">提问</button><div class="out" id="o2"></div></div>
+<button id="b2" onclick="run('/api/rag',{question:val('q')},'o2')">提问</button><div class="out" id="o2"></div></div>
 <div class="card"><h3>销售线索助手</h3><p>会话提取 + 意向分级（带依据）+ 跟进建议。</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('lead','预算20万，有旧车置换，这周到店试驾，落地价多少？',document.getElementById('b3'))">高意向客户</button>
+<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('lead','这车油耗怎么样，空间大吗？最近有什么优惠？',document.getElementById('b3'))">中意向客户</button>
+<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('lead','先了解一下，不急，年底再说吧。',document.getElementById('b3'))">低意向客户</button></div>
 <textarea id="lead" rows="2">预算20万左右，有辆旧车想置换，这周能到店试驾吗？落地价多少？</textarea>
-<button onclick="run('/api/lead',{conversation:val('lead')},'o3')">分析</button><div class="out" id="o3"></div></div>
+<button id="b3" onclick="run('/api/lead',{conversation:val('lead')},'o3')">分析</button><div class="out" id="o3"></div></div>
 <div class="card"><h3>商品内容生成</h3><p>参数生成标题/详情/脚本，违禁词自动校验。</p>
 <input id="cname" value="凉感冰丝无钢圈内衣"><input id="cpoints" value="无痕贴合,凉感透气,薄款不闷">
 <button onclick="run('/api/content',{name:val('cname'),points:val('cpoints')},'o4')">生成</button><div class="out" id="o4"></div></div>
@@ -165,11 +173,20 @@ document.getElementById('gallery').innerHTML=MODS.map(function(m){
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/archive/refs/heads/main.zip">下载</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/skills/'+m[0]+'">装 Skill</a></div></div>'}).join('');
 function val(id){return document.getElementById(id).value}
+function fmt(path,d){
+ if(path==='/api/size') return d.ok?('推荐尺码 '+d.size+'（退货率约 '+Math.round(d.return_rate*100)+'%）\n'+d.reason):d.reason;
+ if(path==='/api/rag') return d.reply+(d.sources&&d.sources.length?('\n\n引用来源：'+d.sources.join('、')):'');
+ if(path==='/api/lead') return d.level+'（'+d.score+' 分）\n依据：'+d.basis.join('；')+'\n跟进：'+d.follow_up;
+ if(path==='/api/content') return '标题：'+d.title+'\n\n详情：'+d.detail+'\n\n脚本：\n'+d.script+(Object.keys(d.warnings||{}).length?('\n\n⚠ 校验警告：'+JSON.stringify(d.warnings)):'\n\n✓ 违禁词校验通过');
+ if(path==='/api/review') return d.categories.join('/')+' · '+d.level+'（'+d.sla+'）\n回复草稿：'+d.reply_draft;
+ return JSON.stringify(d,null,2);
+}
 async function run(path,data,out){
  const el=document.getElementById(out);el.style.display='block';el.textContent='处理中…';
  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
- el.textContent=JSON.stringify(await r.json(),null,2);
+ el.textContent=fmt(path,await r.json());
 }
+function preset(id,text,btn){document.getElementById(id).value=text;btn.click()}
 </script></body></html>"""
 
 
