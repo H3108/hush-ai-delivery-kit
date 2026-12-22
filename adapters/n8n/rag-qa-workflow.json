@@ -1,0 +1,24 @@
+{
+  "name": "rag-qa 客服问答（Hush AI Delivery Kit）",
+  "nodes": [
+    {"parameters": {"httpMethod": "POST", "path": "customer-question", "responseMode": "responseNode"},
+     "name": "接收客户消息", "type": "n8n-nodes-base.webhook", "position": [240, 300]},
+    {"parameters": {"method": "POST", "url": "http://127.0.0.1:8766/webhook",
+      "sendBody": true, "bodyParameters": {"parameters": [
+        {"name": "question", "value": "={{ $json.body.question }}"}]}},
+     "name": "调用 rag-qa", "type": "n8n-nodes-base.httpRequest", "position": [460, 300]},
+    {"parameters": {"conditions": {"boolean": [
+        {"value1": "={{ $json.ok }}", "value2": true}]}},
+     "name": "答得上来？", "type": "n8n-nodes-base.if", "position": [680, 300]},
+    {"parameters": {"respondWith": "json", "responseBody": "={{ JSON.stringify({reply: $json.reply, sources: $json.sources}) }}"},
+     "name": "返回带引用回复", "type": "n8n-nodes-base.respondToWebhook", "position": [900, 220]},
+    {"parameters": {"respondWith": "json", "responseBody": "={{ JSON.stringify({action: 'transfer_to_human'}) }}"},
+     "name": "转人工", "type": "n8n-nodes-base.respondToWebhook", "position": [900, 380]}
+  ],
+  "connections": {
+    "接收客户消息": {"main": [[{"node": "调用 rag-qa", "type": "main", "index": 0}]]},
+    "调用 rag-qa": {"main": [[{"node": "答得上来？", "type": "main", "index": 0}]]},
+    "答得上来？": {"main": [[{"node": "返回带引用回复", "type": "main", "index": 0}],
+                            [{"node": "转人工", "type": "main", "index": 0}]]}
+  }
+}
