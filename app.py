@@ -149,14 +149,14 @@ footer{color:#8a94a6;font-size:13px;text-align:center;padding:28px 20px;border-t
 <button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('lead','这车油耗怎么样，空间大吗？最近有什么优惠？',document.getElementById('b3'))">中意向客户</button>
 <button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('lead','先了解一下，不急，年底再说吧。',document.getElementById('b3'))">低意向客户</button></div>
 <textarea id="lead" rows="2">预算20万左右，有辆旧车想置换，这周能到店试驾吗？落地价多少？</textarea>
-<button id="b3" onclick="run('/api/lead',{conversation:val('lead')},'o3')">分析</button><div class="out" id="o3"></div></div>
+<button id="b3" onclick="run('api/lead',{conversation:val('lead')},'o3')">分析</button><div class="out" id="o3"></div></div>
 <div class="card"><h3>商品内容生成</h3><p>参数生成标题/详情/脚本，违禁词自动校验。</p>
 <input id="cname" value="凉感冰丝无钢圈内衣"><input id="cpoints" value="无痕贴合,凉感透气,薄款不闷">
-<button onclick="run('/api/content',{name:val('cname'),points:val('cpoints')},'o4')">生成</button><div class="out" id="o4"></div></div>
+<button onclick="run('api/content',{name:val('cname'),points:val('cpoints')},'o4')">生成</button><div class="out" id="o4"></div></div>
 <div class="card"><h3>评论预警</h3><p>差评分类 + 严重度分级 + 回复草稿。</p>
 <input id="rev" value="钢圈扎人，穿一天皮肤都红了">
 <select id="rating"><option>1</option><option>2</option><option>3</option><option>5</option></select>
-<button onclick="run('/api/review',{review:val('rev'),rating:val('rating')},'o5')">分析</button><div class="out" id="o5"></div></div>
+<button onclick="run('api/review',{review:val('rev'),rating:val('rating')},'o5')">分析</button><div class="out" id="o5"></div></div>
 
 <h2 class="sec" id="method">设计原则</h2>
 <p class="lede">自动化交付的标准，不是演示效果。</p>
@@ -196,11 +196,11 @@ async function askChat(q){
  const typing=addMsg('正在输入…','bot');
  let reply,src='';
  if(m){
-   const r=await (await fetch('/api/size',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usual_size:m[1]})})).json();
+   const r=await (await fetch('api/size',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usual_size:m[1]})})).json();
    reply=r.ok?('推荐您选 '+r.size+'。'+r.reason):r.reason;
    src='尺码推荐引擎 · 基于版型与退货分布';
  }else{
-   const r=await (await fetch('/api/rag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})})).json();
+   const r=await (await fetch('api/rag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})})).json();
    reply=r.reply;
    src=r.sources&&r.sources.length?('引用来源：'+r.sources.join('、')):'已转人工客服';
  }
@@ -210,11 +210,11 @@ async function askChat(q){
 function sendChat(){const i=document.getElementById('chatIn');if(i.value.trim()){askChat(i.value.trim());i.value=''}}
 function val(id){return document.getElementById(id).value}
 function fmt(path,d){
- if(path==='/api/size') return d.ok?('推荐尺码 '+d.size+'（退货率约 '+Math.round(d.return_rate*100)+'%）\n'+d.reason):d.reason;
- if(path==='/api/rag') return d.reply+(d.sources&&d.sources.length?('\n\n引用来源：'+d.sources.join('、')):'');
- if(path==='/api/lead') return d.level+'（'+d.score+' 分）\n依据：'+d.basis.join('；')+'\n跟进：'+d.follow_up;
- if(path==='/api/content') return '标题：'+d.title+'\n\n详情：'+d.detail+'\n\n脚本：\n'+d.script+(Object.keys(d.warnings||{}).length?('\n\n⚠ 校验警告：'+JSON.stringify(d.warnings)):'\n\n✓ 违禁词校验通过');
- if(path==='/api/review') return d.categories.join('/')+' · '+d.level+'（'+d.sla+'）\n回复草稿：'+d.reply_draft;
+ if(path==='api/size') return d.ok?('推荐尺码 '+d.size+'（退货率约 '+Math.round(d.return_rate*100)+'%）\n'+d.reason):d.reason;
+ if(path==='api/rag') return d.reply+(d.sources&&d.sources.length?('\n\n引用来源：'+d.sources.join('、')):'');
+ if(path==='api/lead') return d.level+'（'+d.score+' 分）\n依据：'+d.basis.join('；')+'\n跟进：'+d.follow_up;
+ if(path==='api/content') return '标题：'+d.title+'\n\n详情：'+d.detail+'\n\n脚本：\n'+d.script+(Object.keys(d.warnings||{}).length?('\n\n⚠ 校验警告：'+JSON.stringify(d.warnings)):'\n\n✓ 违禁词校验通过');
+ if(path==='api/review') return d.categories.join('/')+' · '+d.level+'（'+d.sla+'）\n回复草稿：'+d.reply_draft;
  return JSON.stringify(d,null,2);
 }
 async function run(path,data,out){
