@@ -61,12 +61,9 @@ button{background:#0b63e5;color:#fff;border:0;border-radius:999px;padding:10px 2
 </style></head><body><div class="wrap">
 <p style="letter-spacing:.18em;font-size:12px;color:#0b63e5;font-weight:700;margin:0 0 10px">OPEN SOURCE · MIT · 零依赖</p>
 <h1>企业 AI 落地，<span style="color:#0b63e5">先摸到实物</span></h1>
-<p class="sub">六个可运行模块，源自汽车与电商两套行业落地方案。每个模块解决一个真实业务问题：带引用、能转人工、写操作留人工闸门。下面五个可直接试用，网关容灾模块见仓库。</p>
+<p class="sub">六个可运行模块，源自汽车与电商两套行业落地方案。每个模块解决一个真实业务问题：带引用、能转人工、写操作留人工闸门。下面可直接试用核心模块，全部模块见下方图鉴。</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px">
 <a href="https://github.com/H3108/hush-ai-delivery-kit" style="background:#12161d;color:#fff;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px">GitHub 仓库</a>
-<a href="https://hush7.online/case/ecommerce-ai" style="border:1px solid #d8dee7;color:#12161d;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px">电商方案</a>
-<a href="https://hush7.online/case/auto-ai-delivery" style="border:1px solid #d8dee7;color:#12161d;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px">汽车方案</a>
-<a href="https://hush7.online/case/automation" style="border:1px solid #d8dee7;color:#12161d;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px">自动化案例</a>
 </div>
 
 <div class="card"><h2>尺码推荐 size-recommend</h2><p>平时尺码 + 版型偏移 + 退货分布 → 最优尺码与理由。</p>
