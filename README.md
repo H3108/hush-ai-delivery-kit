@@ -21,6 +21,9 @@
 | [rag-qa](modules/rag-qa/) | 企业知识问答：带引用、答不上来转人工 | 汽车知识库 / 电商智能客服 | `python modules/rag-qa/demo.py` |
 | [size-recommend](modules/size-recommend/) | 尺码杯型推荐：版型+退货分布驱动 | 电商智能客服 | `python modules/size-recommend/demo.py` |
 | [lead-assistant](modules/lead-assistant/) | 销售线索提取、意向识别、跟进话术 | 汽车销售线索跟进 | `python modules/lead-assistant/demo.py` |
+| [content-gen](modules/content-gen/) | 商品标题/详情/短视频脚本 + 违禁词校验 | 电商内容生产 | `python modules/content-gen/demo.py` |
+| [review-alert](modules/review-alert/) | 评论分类、差评预警、回复草稿 | 电商评论与售后 | `python modules/review-alert/demo.py` |
+| [gateway-fallback](modules/gateway-fallback/) | 多渠道探活、健康评分、自动切换 | 网关自动化运维 | `python modules/gateway-fallback/demo.py` |
 
 ## 设计原则
 
