@@ -95,7 +95,7 @@ button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10
 footer{color:#8a94a6;font-size:13px;text-align:center;padding:28px 20px;border-top:1px solid var(--line)}
 @media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}}
 </style></head><body>
-<div class="nav"><div class="nav-in"><b>Hush AI Delivery Kit</b><div><a href="#modules">模块</a><a href="#try">在线试用</a><a href="#method">设计原则</a><a class="gh" href="https://github.com/H3108/hush-ai-delivery-kit">GitHub</a></div></div></div>
+<div class="nav"><div class="nav-in"><b>Hush AI Delivery Kit</b><div><a href="#modules">模块</a><a href="#try">在线试用</a><a href="#method">设计原则</a></div></div></div>
 <div class="wrap">
 <p class="eyebrow">OPEN SOURCE · MIT · 零依赖</p>
 <h1>企业 AI 落地，<br><span class="hl">先摸到实物，再谈方案</span></h1>
