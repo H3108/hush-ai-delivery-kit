@@ -28,7 +28,8 @@
 ```bash
 git clone https://github.com/H3108/hush-ai-delivery-kit.git
 cd hush-ai-delivery-kit
-python app.py        # 打开 http://127.0.0.1:8765
+python kit.py        # 网页版：打开 http://127.0.0.1:8765
+python kit.py size 75B   # 或命令行直接用单个模块
 ```
 
 **2. Agent Skill** —— `skills/` 下每个模块一份 SKILL.md，Hermes / Claude 等 Agent 加载后按说明直接调用，转人工与人工确认闸门写明在技能里。
