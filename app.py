@@ -59,8 +59,15 @@ input,textarea,select{width:100%;box-sizing:border-box;border:1px solid #d8dee7;
 button{background:#0b63e5;color:#fff;border:0;border-radius:999px;padding:10px 22px;font-weight:700;cursor:pointer}
 .out{background:#f7f9fc;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.8;white-space:pre-wrap;margin-top:12px;display:none}
 </style></head><body><div class="wrap">
-<h1>Hush AI Delivery Kit</h1>
-<p class="sub">企业 AI 落地模块在线试用——与开源仓库 modules/ 同一份逻辑。演示数据为构造示例。</p>
+<p style="letter-spacing:.18em;font-size:12px;color:#0b63e5;font-weight:700;margin:0 0 10px">OPEN SOURCE · MIT · 零依赖</p>
+<h1>企业 AI 落地，<span style="color:#0b63e5">先摸到实物</span></h1>
+<p class="sub">六个可运行模块，源自汽车与电商两套行业落地方案。每个模块解决一个真实业务问题：带引用、能转人工、写操作留人工闸门。下面五个可直接试用，网关容灾模块见仓库。</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px">
+<a href="https://github.com/H3108/hush-ai-delivery-kit" style="background:#12161d;color:#fff;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px">GitHub 仓库</a>
+<a href="https://hush7.online/case/ecommerce-ai" style="border:1px solid #d8dee7;color:#12161d;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px">电商方案</a>
+<a href="https://hush7.online/case/auto-ai-delivery" style="border:1px solid #d8dee7;color:#12161d;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px">汽车方案</a>
+<a href="https://hush7.online/case/automation" style="border:1px solid #d8dee7;color:#12161d;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:14px">自动化案例</a>
+</div>
 
 <div class="card"><h2>尺码推荐 size-recommend</h2><p>平时尺码 + 版型偏移 + 退货分布 → 最优尺码与理由。</p>
 <select id="size"><option>70B</option><option selected>75B</option><option>75C</option><option>80C</option></select>
@@ -82,6 +89,9 @@ button{background:#0b63e5;color:#fff;border:0;border-radius:999px;padding:10px 2
 <input id="rev" value="钢圈扎人，穿一天皮肤都红了">
 <select id="rating"><option>1</option><option>2</option><option>3</option><option>5</option></select>
 <button onclick="run('/api/review',{review:val('rev'),rating:val('rating')},'o5')">分析</button><div class="out" id="o5"></div></div>
+<div class="card"><h2>设计原则</h2>
+<p>先验证价值再增加自动化 · 写操作人工确认 · 回答带引用、答不上来转人工 · 核心能力与客户系统解耦，接入成本在适配层 · 演示数据为构造示例，结构真实可替换。</p>
+<p>本地运行：<code>git clone</code> 后 <code>python app.py</code>，零依赖。每个模块也可作为 Agent Skill 加载，或通过 n8n 模板接入。</p></div>
 </div>
 <script>
 function val(id){return document.getElementById(id).value}
