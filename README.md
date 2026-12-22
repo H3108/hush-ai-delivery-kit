@@ -37,7 +37,8 @@
 ```bash
 git clone https://github.com/H3108/hush-ai-delivery-kit.git
 cd hush-ai-delivery-kit
-python modules/size-recommend/demo.py   # 无需任何配置即可运行
+python app.py   # 网页版：打开 http://127.0.0.1:8765 直接试用全部模块
+python modules/size-recommend/demo.py   # 或单独跑某个模块演示
 ```
 
 需要 LLM 的模块通过环境变量配置：`AI_API_BASE`、`AI_API_KEY`、`AI_MODEL`（OpenAI 兼容接口）。未配置时自动降级为本地规则演示。

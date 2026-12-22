@@ -1,4 +1,16 @@
-# lead-assistant
+---
+name: lead-assistant
+description: 销售线索意向分级与跟进建议。拿到客户会话记录需要判断意向时使用。
+---
 
-调用 modules/lead-assistant 的能力。运行方式见 modules/lead-assistant/README.md。
-输入输出为结构化数据；涉及价格、退款、客户承诺的动作只生成建议，发送前需人工确认。
+# 线索助手
+
+```bash
+python3 -c "
+import sys; sys.path.insert(0,'modules/lead-assistant')
+from lead_assistant import analyze
+print(analyze('客户会话原文…'))
+"
+```
+
+报价与承诺类动作只生成建议，发送前必须人工确认。

@@ -1,4 +1,17 @@
-# rag-qa
+---
+name: rag-qa
+description: 企业知识库问答。回答商品、售后、发货等需查资料的问题时使用，禁止凭记忆编造。
+---
 
-调用 modules/rag-qa 的能力。运行方式见 modules/rag-qa/README.md。
-输入输出为结构化数据；涉及价格、退款、客户承诺的动作只生成建议，发送前需人工确认。
+# 知识库问答
+
+```bash
+python3 -c "
+import sys; sys.path.insert(0,'modules/rag-qa')
+from rag_qa import KnowledgeBase, answer
+kb = KnowledgeBase(); kb.add('退换货政策文本…', source='售后政策')
+print(answer(kb, '尺码不合能换吗？'))
+"
+```
+
+回答必须带来源；ok=false 时转人工。配置 AI_API_BASE/AI_API_KEY/AI_MODEL 后用 LLM 生成。
