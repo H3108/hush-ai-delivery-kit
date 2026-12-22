@@ -89,6 +89,27 @@ button{background:#0b63e5;color:#fff;border:0;border-radius:999px;padding:10px 2
 <input id="rev" value="钢圈扎人，穿一天皮肤都红了">
 <select id="rating"><option>1</option><option>2</option><option>3</option><option>5</option></select>
 <button onclick="run('/api/review',{review:val('rev'),rating:val('rating')},'o5')">分析</button><div class="out" id="o5"></div></div>
+
+<div class="card"><h2>模块图鉴</h2><p>每个模块三种拿法：在线试、下载代码、装为 Skill。</p>
+<div id="gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px"></div></div>
+<script>
+var MODS=[
+ ["rag-qa","知识库问答","带引用回答，答不上来转人工"],
+ ["size-recommend","尺码推荐","版型+退货分布算最优尺码"],
+ ["lead-assistant","销售线索助手","意向分级带依据"],
+ ["content-gen","内容生成","标题/详情/脚本+违禁词校验"],
+ ["review-alert","评论预警","差评分类与回复草稿"],
+ ["gateway-fallback","网关容灾","探活评分自动切换"]];
+document.getElementById('gallery').innerHTML=MODS.map(function(m){
+ return '<div style="border:1px solid #e6e9ee;border-radius:14px;padding:16px">'
+ +'<b>'+m[1]+'</b><div style="color:#8a94a6;font-size:12px;margin:2px 0 8px">'+m[0]+'</div>'
+ +'<p style="margin:0 0 12px">'+m[2]+'</p>'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700">'
+ +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/modules/'+m[0]+'" style="color:#0b63e5;text-decoration:none">看代码</a>'
+ +'<a href="https://github.com/H3108/hush-ai-delivery-kit/archive/refs/heads/main.zip" style="color:#0b63e5;text-decoration:none">下载</a>'
+ +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/skills/'+m[0]+'" style="color:#0b63e5;text-decoration:none">装 Skill</a>'
+ +'</div></div>'}).join('');
+</script>
 <div class="card"><h2>设计原则</h2>
 <p>先验证价值再增加自动化 · 写操作人工确认 · 回答带引用、答不上来转人工 · 核心能力与客户系统解耦，接入成本在适配层 · 演示数据为构造示例，结构真实可替换。</p>
 <p>本地运行：<code>git clone</code> 后 <code>python app.py</code>，零依赖。每个模块也可作为 Agent Skill 加载，或通过 n8n 模板接入。</p></div>
