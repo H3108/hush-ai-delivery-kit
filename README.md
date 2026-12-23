@@ -35,7 +35,7 @@ python kit.py size 75B   # 或命令行直接用单个模块
 
 **2. Agent Skill** —— `skills/` 下每个模块一份 SKILL.md，Hermes / Claude 等 Agent 加载后按说明直接调用，转人工与人工确认闸门写明在技能里。
 
-**3. 代码集成** —— 每个模块是独立 Python 包，接口清晰；`adapters/` 是接入层：REST / CSV / Webhook，n8n 模板可选。核心能力与客户系统解耦，接入成本在适配层，不动核心。
+**3. 代码集成** —— 每个模块是独立 Python 包，接口清晰；`adapters/` 是接入层：REST / CSV / Webhook / 飞书 IM，n8n 模板可选。核心能力与客户系统解耦，接入成本在适配层，不动核心。
 
 ## 三层结构
 
@@ -43,7 +43,7 @@ python kit.py size 75B   # 或命令行直接用单个模块
 |---|---|---|
 | 核心模块 `modules/` | 能力模块，持续扩充 | 纯 Python，不依赖任何平台 |
 | 场景配方 `recipes/` | 小自动化流 | 用核心模块拼出的企业小场景，持续扩充 |
-| 接入适配 `adapters/` | REST / CSV / Webhook / n8n | 接进客户系统的那一层 |
+| 接入适配 `adapters/` | Webhook / n8n / 飞书 IM | 接进客户系统的那一层 |
 
 ## 设计原则
 
