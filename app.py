@@ -206,12 +206,13 @@ var MODS=[
  ["content-gen","内容生成","电商运营","上新节奏快，标题/详情/脚本产能跟不上，功效宣称易违规。","参数为唯一事实源生成三类内容，违禁词规则校验拦截。"],
  ["review-alert","评论预警","电商售后","差评靠人工巡店发现，响应慢伤转化与体验分。","自动分类+严重度分级+回复草稿，紧急差评 1 小时响应。"],
  ["after-sales","售后工单分诊","电商售后","售后消息混在一起，紧急投诉和普通催件同等排队，退款承诺靠客服临场发挥。","意图分诊+升级风险检测+处理路径与信息清单，退款与投诉永远过人工闸门。"],
+ ["feishu-bot","飞书智能客服","企业协作","员工反复问制度流程，HR/行政被重复问题淹没；AI 接不进协作系统。","长连接真接入飞书，知识库带引用回复，答不上转人工，未答沉淀清单。已在运行。"],
  ["gateway-fallback","网关容灾","AI 基础设施","上游封号、限流、余额耗尽时业务直接报错。","真实对话探活+健康评分+自动降级，源自生产网关运维经验。"]];
 document.getElementById('gallery').innerHTML=MODS.map(function(m){
  return '<div class="mod"><span class="tag">'+m[2]+'</span><h3>'+m[1]+'</h3><p class="en">'+m[0]+'</p>'
  +'<p class="pain"><b>问题：</b>'+m[3]+'</p><p class="val"><b>价值：</b>'+m[4]+'</p>'
- +'<div class="acts"><a href="#'+({'rag-qa':'try-chat','size-recommend':'try-chat','lead-assistant':'try-lead','content-gen':'try-content','review-alert':'try-review','after-sales':'try-after','gateway-fallback':'try'}[m[0]])+'">在线试</a>'
- +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/modules/'+m[0]+'">看代码</a>'
+ +'<div class="acts"><a href="#'+({'rag-qa':'try-chat','size-recommend':'try-chat','lead-assistant':'try-lead','content-gen':'try-content','review-alert':'try-review','after-sales':'try-after','gateway-fallback':'try','feishu-bot':'try-chat'}[m[0]])+'">在线试</a>'
+ +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/'+(m[0]==='feishu-bot'?'adapters/feishu':'modules/'+m[0])+'+'">看代码</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/archive/refs/heads/main.zip">下载</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/skills/'+m[0]+'">装 Skill</a></div></div>'}).join('');
 function addMsg(text,cls,src){
