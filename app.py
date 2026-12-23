@@ -212,7 +212,7 @@ document.getElementById('gallery').innerHTML=MODS.map(function(m){
  return '<div class="mod"><span class="tag">'+m[2]+'</span><h3>'+m[1]+'</h3><p class="en">'+m[0]+'</p>'
  +'<p class="pain"><b>问题：</b>'+m[3]+'</p><p class="val"><b>价值：</b>'+m[4]+'</p>'
  +'<div class="acts"><a href="#'+({'rag-qa':'try-chat','size-recommend':'try-chat','lead-assistant':'try-lead','content-gen':'try-content','review-alert':'try-review','after-sales':'try-after','gateway-fallback':'try','feishu-bot':'try-chat'}[m[0]])+'">在线试</a>'
- +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/'+(m[0]==='feishu-bot'?'adapters/feishu':'modules/'+m[0])+'+'">看代码</a>'
+ +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/'+(m[0]==='feishu-bot'?'adapters/feishu':'modules/'+m[0])+'">看代码</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/archive/refs/heads/main.zip">下载</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/skills/'+m[0]+'">装 Skill</a></div></div>'}).join('');
 function addMsg(text,cls,src){
