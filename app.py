@@ -107,6 +107,24 @@ button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10
 .pri b{display:block;margin-bottom:6px}
 .pri p{color:var(--mut);font-size:14px;line-height:1.75;margin:0}
 footer{color:#8a94a6;font-size:13px;text-align:center;padding:28px 20px;border-top:1px solid var(--line)}
+
+/* polish */
+body{font-size:15.5px;-webkit-font-smoothing:antialiased}
+.metric,.mod,.card,.pri{box-shadow:0 1px 2px rgba(18,22,29,.04),0 8px 24px -12px rgba(18,22,29,.08)}
+.mod{transition:transform .18s ease,box-shadow .18s ease}
+.mod:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(18,22,29,.05),0 16px 32px -12px rgba(11,99,229,.18)}
+.mod .acts a{padding:4px 0;border-bottom:2px solid transparent;transition:border-color .15s}
+.mod .acts a:hover{border-color:var(--blue)}
+button{transition:filter .15s,transform .1s}
+button:hover{filter:brightness(1.08)}
+button:active{transform:scale(.98)}
+input,textarea,select{transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,99,229,.15)}
+.nav a:hover{color:var(--blue)}
+.chat{box-shadow:0 12px 32px -16px rgba(18,22,29,.25)}
+.msg.bot{box-shadow:0 1px 2px rgba(18,22,29,.05)}
+h1{text-wrap:balance}
+.sec,.lede{text-wrap:pretty}
 @media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}.nav-in{padding:12px 16px}.nav b{font-size:14px;white-space:nowrap}.nav a{margin-left:14px;font-size:13px;white-space:nowrap}.wrap{padding:36px 16px 56px}}
 </style></head><body>
 <div class="nav"><div class="nav-in"><b>Hush AI Delivery Kit</b><div><a href="#modules">模块</a><a href="#try">在线试用</a><a href="#method">设计原则</a></div></div></div>
