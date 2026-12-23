@@ -6,12 +6,13 @@
     python kit.py ask "能换码吗"   # 知识库问答
     python kit.py lead "会话…"    # 线索意向分析
     python kit.py review "差评…" 1 # 评论预警
+    python kit.py after "想换码"  # 售后工单分诊
 """
 import os
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-for m in ["rag-qa", "size-recommend", "lead-assistant", "content-gen", "review-alert"]:
+for m in ["rag-qa", "size-recommend", "lead-assistant", "content-gen", "review-alert", "after-sales"]:
     sys.path.insert(0, os.path.join(ROOT, "modules", m))
 
 
@@ -39,6 +40,13 @@ def main(argv):
         from review_alert import analyze
         r = analyze(args[0] if args else "", int(args[1]) if len(args) > 1 else 3)
         print(f"{'/'.join(r['categories'])} · {r['level']}（{r['sla']}）\n回复草稿：{r['reply_draft']}")
+    elif cmd == "after":
+        from after_sales import triage
+        r = triage(args[0] if args else "")
+        gate = "人工闸门" if r["human_gate"] else "可自动回复"
+        print(f"{r['intent']} · {r['priority']} · {gate}\n路径：{r['route']}"
+              + (f"\n需集齐：{'、'.join(r['need'])}" if r["need"] else "")
+              + (f"\n回复草稿：{r['reply_draft']}" if r["reply_draft"] else ""))
     else:
         print(__doc__)
 

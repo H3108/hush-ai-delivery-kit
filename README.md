@@ -20,6 +20,7 @@
 | [content-gen](modules/content-gen/) | 商品标题/详情/短视频脚本 + 违禁词校验 | 电商内容生产 | [在线](https://hush7.online/kit/) |
 | [review-alert](modules/review-alert/) | 评论分类、差评预警、回复草稿 | 电商评论与售后 | [在线](https://hush7.online/kit/) |
 | [gateway-fallback](modules/gateway-fallback/) | 多渠道探活、健康评分、自动切换 | 网关自动化运维 | `python modules/gateway-fallback/demo.py` |
+| [after-sales](modules/after-sales/) | 售后工单分诊：意图、升级风险、处理路径、回复草稿 | 电商评论与售后 | `python kit.py after "想换码"` |
 
 ## 三种用法
 
@@ -40,7 +41,7 @@ python kit.py size 75B   # 或命令行直接用单个模块
 
 | 层 | 内容 | 说明 |
 |---|---|---|
-| 核心模块 `modules/` | 六个能力模块 | 纯 Python，不依赖任何平台 |
+| 核心模块 `modules/` | 能力模块，持续扩充 | 纯 Python，不依赖任何平台 |
 | 场景配方 `recipes/` | 小自动化流 | 用核心模块拼出的企业小场景，持续扩充 |
 | 接入适配 `adapters/` | REST / CSV / Webhook / n8n | 接进客户系统的那一层 |
 
@@ -55,7 +56,7 @@ python kit.py size 75B   # 或命令行直接用单个模块
 ## 测试
 
 ```bash
-python tests/test_modules.py   # 7 个核心行为测试
+python tests/test_modules.py   # 核心行为测试
 ```
 
 CI 在每次推送时自动跑测试与全部模块演示。

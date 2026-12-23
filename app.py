@@ -11,7 +11,7 @@ import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-for m in ["rag-qa", "size-recommend", "lead-assistant", "content-gen", "review-alert"]:
+for m in ["rag-qa", "size-recommend", "lead-assistant", "content-gen", "review-alert", "after-sales"]:
     sys.path.insert(0, os.path.join(ROOT, "modules", m))
 
 from size_recommend import Product, recommend
@@ -19,6 +19,7 @@ from rag_qa import KnowledgeBase, answer as rag_answer
 from lead_assistant import analyze as lead_analyze
 from content_gen import generate
 from review_alert import analyze as review_analyze
+from after_sales import triage
 
 KB = KnowledgeBase()
 KB.add("凉感冰丝无钢圈款：版型偏小半码，底围三排扣可调节，薄款无钢圈。面料为凉感冰丝，敏感肌可穿。", "商品详情·冰丝款")
@@ -41,6 +42,8 @@ def handle(path, data):
                          "selling_points": [s for s in data.get("points", "无痕贴合,凉感透气").replace("，", ",").split(",") if s],
                          "material": data.get("material", "冰丝面料"),
                          "scene": data.get("scene", "夏天日常")})
+    if path == "/api/after":
+        return triage(data.get("message", ""))
     if path == "/api/review":
         return review_analyze(data.get("review", ""), int(data.get("rating", 3)))
     return {"ok": False, "reason": "unknown endpoint"}
@@ -158,6 +161,13 @@ footer{color:#8a94a6;font-size:13px;text-align:center;padding:28px 20px;border-t
 <select id="rating"><option>1</option><option>2</option><option>3</option><option>5</option></select>
 <button onclick="run('api/review',{review:val('rev'),rating:val('rating')},'o5')">分析</button><div class="out" id="o5"></div></div>
 
+<div class="card"><h3>售后工单分诊</h3><p>意图识别 + 升级风险 + 处理路径，退款/投诉过人工闸门。</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('after','75B 有点勒，想换个大一码的',document.getElementById('b6'))">想换码</button>
+<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('after','钢圈扎人，皮肤都红肿了，我要投诉',document.getElementById('b6'))">质量投诉</button>
+<button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('after','快递三天了还没到，帮我催一下',document.getElementById('b6'))">物流催件</button></div>
+<input id="after" value="75B 有点勒，想换个大一码的">
+<button id="b6" onclick="run('api/after',{message:val('after')},'o6')">分诊</button><div class="out" id="o6"></div></div>
 <h2 class="sec" id="method">设计原则</h2>
 <p class="lede">自动化交付的标准，不是演示效果。</p>
 <div class="principles">
@@ -177,6 +187,7 @@ var MODS=[
  ["lead-assistant","销售线索助手","汽车/大宗销售","线索跟进靠个人经验，高意向客户被埋没。","会话提取预算/车型/置换，意向分级带依据，报价只生成建议。"],
  ["content-gen","内容生成","电商运营","上新节奏快，标题/详情/脚本产能跟不上，功效宣称易违规。","参数为唯一事实源生成三类内容，违禁词规则校验拦截。"],
  ["review-alert","评论预警","电商售后","差评靠人工巡店发现，响应慢伤转化与体验分。","自动分类+严重度分级+回复草稿，紧急差评 1 小时响应。"],
+ ["after-sales","售后工单分诊","电商售后","售后消息混在一起，紧急投诉和普通催件同等排队，退款承诺靠客服临场发挥。","意图分诊+升级风险检测+处理路径与信息清单，退款与投诉永远过人工闸门。"],
  ["gateway-fallback","网关容灾","AI 基础设施","上游封号、限流、余额耗尽时业务直接报错。","真实对话探活+健康评分+自动降级，源自生产网关运维经验。"]];
 document.getElementById('gallery').innerHTML=MODS.map(function(m){
  return '<div class="mod"><span class="tag">'+m[2]+'</span><h3>'+m[1]+'</h3><p class="en">'+m[0]+'</p>'
@@ -214,6 +225,7 @@ function fmt(path,d){
  if(path==='api/rag') return d.reply+(d.sources&&d.sources.length?('\\n\\n引用来源：'+d.sources.join('、')):'');
  if(path==='api/lead') return d.level+'（'+d.score+' 分）\\n依据：'+d.basis.join('；')+'\\n跟进：'+d.follow_up;
  if(path==='api/content') return '标题：'+d.title+'\\n\\n详情：'+d.detail+'\\n\\n脚本：\\n'+d.script+(Object.keys(d.warnings||{}).length?('\\n\\n⚠ 校验警告：'+JSON.stringify(d.warnings)):'\\n\\n✓ 违禁词校验通过');
+ if(path==='api/after') return d.intent+' · '+d.priority+(d.human_gate?' · 人工闸门':'')+'\\n路径：'+d.route+(d.need.length?('\\n需集齐：'+d.need.join('、')):'')+(d.reply_draft?('\\n回复草稿：'+d.reply_draft):'');
  if(path==='api/review') return d.categories.join('/')+' · '+d.level+'（'+d.sla+'）\\n回复草稿：'+d.reply_draft;
  return JSON.stringify(d,null,2);
 }

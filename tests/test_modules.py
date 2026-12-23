@@ -1,6 +1,6 @@
-"""六个模块的核心行为测试：python -m pytest tests/ 或 python tests/test_modules.py"""
+"""各模块的核心行为测试：python -m pytest tests/ 或 python tests/test_modules.py"""
 import sys, os
-for m in ["rag-qa", "size-recommend", "lead-assistant", "content-gen", "review-alert", "gateway-fallback"]:
+for m in ["rag-qa", "size-recommend", "lead-assistant", "content-gen", "review-alert", "gateway-fallback", "after-sales"]:
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "modules", m))
 
 from size_recommend import Product, recommend
@@ -9,6 +9,7 @@ from lead_assistant import analyze
 from content_gen import generate, check
 from review_alert import analyze as review_analyze
 from gateway_fallback import Channel, Gateway
+from after_sales import triage
 
 
 def test_size_recommend_prefers_low_return():
@@ -42,6 +43,14 @@ def test_review_alert_severity():
     r = review_analyze("钢圈扎人皮肤红了", 1)
     assert r["level"] == "紧急" and "质量" in r["categories"]
     assert review_analyze("很舒服", 5)["level"] == "正常"
+
+def test_after_sales_triage_and_gates():
+    r = triage("75B 有点勒，想换个大一码的")
+    assert r["intent"] == "换码" and r["human_gate"] is False and "订单号" in r["need"]
+    r = triage("钢圈扎人，皮肤红肿了，我要投诉")
+    assert r["intent"] == "质量投诉" and r["priority"] == "紧急" and r["human_gate"]
+    assert triage("我要退货退款")["human_gate"] is True
+    assert triage("你们店几点下班")["intent"] == "其他"
 
 def test_gateway_degrades_and_reports():
     gw = Gateway([Channel("a", "http://127.0.0.1:9/v1", "x", "m")])
