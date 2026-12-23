@@ -70,7 +70,7 @@ h1 .hl{color:var(--blue)}
 .metric{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
 .metric strong{display:block;font-size:26px;color:var(--blue)}
 .metric span{color:var(--mut);font-size:13px}
-h2.sec{font-size:26px;letter-spacing:-.01em;margin:44px 0 6px}
+h2.sec{scroll-margin-top:76px;font-size:26px;letter-spacing:-.01em;margin:44px 0 6px}
 p.lede{color:var(--mut);line-height:1.85;margin:0 0 20px;max-width:760px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .mod{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column}
@@ -85,7 +85,7 @@ p.lede{color:var(--mut);line-height:1.85;margin:0 0 20px;max-width:760px}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
 .step{background:#eaf2fe;color:#0b4fa8;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .arr{color:#b6c0cf}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin:0 0 16px}
+.card{scroll-margin-top:76px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin:0 0 16px}
 .card h3{margin:0 0 4px;font-size:17px}
 .card p{color:var(--mut);font-size:14px;margin:0 0 14px;line-height:1.75}
 input,textarea,select{width:100%;border:1px solid #d8dee7;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 10px;font-family:inherit;background:#fff}
@@ -134,7 +134,7 @@ footer{color:#8a94a6;font-size:13px;text-align:center;padding:28px 20px;border-t
 
 <h2 class="sec" id="try">在线试用</h2>
 <p class="lede">与开源仓库同一份逻辑，输入即可看到结构化输出。</p>
-<div class="card"><h3>智能客服（rag-qa + size-recommend）</h3><p>电商方案的真实形态：知识问答与尺码推荐在同一对话里，答不上来转人工。</p>
+<div class="card" id="try-chat"><h3>智能客服（rag-qa + size-recommend）</h3><p>电商方案的真实形态：知识问答与尺码推荐在同一对话里，答不上来转人工。</p>
 <div class="chat">
 <div class="chat-head"><span>店铺智能客服</span><span style="color:#7ee2a8">● 在线</span></div>
 <div class="chat-body" id="chatBody"><div class="msg bot">您好，我是店铺智能客服。尺码、面料、退换货都可以问我，答不上来的我会帮您转人工。</div></div>
@@ -146,22 +146,22 @@ footer{color:#8a94a6;font-size:13px;text-align:center;padding:28px 20px;border-t
 </div>
 <div class="chat-input"><input id="chatIn" placeholder="输入您的问题…" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">发送</button></div>
 </div></div>
-<div class="card"><h3>销售线索助手</h3><p>会话提取 + 意向分级（带依据）+ 跟进建议。</p>
+<div class="card" id="try-lead"><h3>销售线索助手</h3><p>会话提取 + 意向分级（带依据）+ 跟进建议。</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
 <button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('lead','预算20万，有旧车置换，这周到店试驾，落地价多少？',document.getElementById('b3'))">高意向客户</button>
 <button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('lead','这车油耗怎么样，空间大吗？最近有什么优惠？',document.getElementById('b3'))">中意向客户</button>
 <button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('lead','先了解一下，不急，年底再说吧。',document.getElementById('b3'))">低意向客户</button></div>
 <textarea id="lead" rows="2">预算20万左右，有辆旧车想置换，这周能到店试驾吗？落地价多少？</textarea>
 <button id="b3" onclick="run('api/lead',{conversation:val('lead')},'o3')">分析</button><div class="out" id="o3"></div></div>
-<div class="card"><h3>商品内容生成</h3><p>参数生成标题/详情/脚本，违禁词自动校验。</p>
+<div class="card" id="try-content"><h3>商品内容生成</h3><p>参数生成标题/详情/脚本，违禁词自动校验。</p>
 <input id="cname" value="凉感冰丝无钢圈内衣"><input id="cpoints" value="无痕贴合,凉感透气,薄款不闷">
 <button onclick="run('api/content',{name:val('cname'),points:val('cpoints')},'o4')">生成</button><div class="out" id="o4"></div></div>
-<div class="card"><h3>评论预警</h3><p>差评分类 + 严重度分级 + 回复草稿。</p>
+<div class="card" id="try-review"><h3>评论预警</h3><p>差评分类 + 严重度分级 + 回复草稿。</p>
 <input id="rev" value="钢圈扎人，穿一天皮肤都红了">
 <select id="rating"><option>1</option><option>2</option><option>3</option><option>5</option></select>
 <button onclick="run('api/review',{review:val('rev'),rating:val('rating')},'o5')">分析</button><div class="out" id="o5"></div></div>
 
-<div class="card"><h3>售后工单分诊</h3><p>意图识别 + 升级风险 + 处理路径，退款/投诉过人工闸门。</p>
+<div class="card" id="try-after"><h3>售后工单分诊</h3><p>意图识别 + 升级风险 + 处理路径，退款/投诉过人工闸门。</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
 <button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('after','75B 有点勒，想换个大一码的',document.getElementById('b6'))">想换码</button>
 <button style="background:#eaf2fe;color:#0b4fa8" onclick="preset('after','钢圈扎人，皮肤都红肿了，我要投诉',document.getElementById('b6'))">质量投诉</button>
@@ -192,7 +192,7 @@ var MODS=[
 document.getElementById('gallery').innerHTML=MODS.map(function(m){
  return '<div class="mod"><span class="tag">'+m[2]+'</span><h3>'+m[1]+'</h3><p class="en">'+m[0]+'</p>'
  +'<p class="pain"><b>问题：</b>'+m[3]+'</p><p class="val"><b>价值：</b>'+m[4]+'</p>'
- +'<div class="acts"><a href="#try">在线试</a>'
+ +'<div class="acts"><a href="#'+({'rag-qa':'try-chat','size-recommend':'try-chat','lead-assistant':'try-lead','content-gen':'try-content','review-alert':'try-review','after-sales':'try-after','gateway-fallback':'try'}[m[0]])+'">在线试</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/modules/'+m[0]+'">看代码</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/archive/refs/heads/main.zip">下载</a>'
  +'<a href="https://github.com/H3108/hush-ai-delivery-kit/tree/main/skills/'+m[0]+'">装 Skill</a></div></div>'}).join('');
